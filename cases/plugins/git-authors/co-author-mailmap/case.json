@@ -1,0 +1,191 @@
+{
+  "plugins": [
+    "git-authors"
+  ],
+  "check": "git-authors",
+  "warm": true,
+  "purpose": "Co-author alias canonicalization is observed with exact upstream and native name and email fields.",
+  "git": [
+    {
+      "author": "Alice",
+      "email": "alice@example.test",
+      "date": "2024-01-01T12:34:56+0200",
+      "message": "Create documentation",
+      "paths": [
+        "docs"
+      ]
+    },
+    {
+      "author": "Bob",
+      "email": "bob@example.test",
+      "date": "2024-02-02T01:02:03-0500",
+      "message": "Update surviving line\n\nCo-authored-by: Carol <carol@example.test>\nCo-authored-by: Bob <bob@example.test>",
+      "paths": [
+        "docs"
+      ],
+      "mutations": [
+        {
+          "path": "docs/index.md",
+          "before": "Bob changes.",
+          "after": "Bob authored."
+        }
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "path": "/pages/index.html/info/page_authors",
+      "count": 3
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/2/lines",
+      "value": 1
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/guide~1index.html/info/site_authors/2/email",
+      "mkdocs": "carol@example.test",
+      "zensical": "canonical@example.test",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/guide~1index.html/info/site_authors/2/name",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/guide~1index.html/summaries/site/text",
+      "mkdocs": "Alice Bob Carol",
+      "zensical": "Alice Bob Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/guide~1index.html/summaries/site/links/2/text",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/guide~1index.html/summaries/site/links/2/href",
+      "mkdocs": "mailto:carol@example.test",
+      "zensical": "mailto:canonical@example.test",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/guide~1index.html/summaries/site/items/2",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/2/email",
+      "mkdocs": "carol@example.test",
+      "zensical": "canonical@example.test",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/2/name",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/info/site_authors/2/email",
+      "mkdocs": "carol@example.test",
+      "zensical": "canonical@example.test",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/info/site_authors/2/name",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/summaries/page/text",
+      "mkdocs": "Alice, Bob, Carol",
+      "zensical": "Alice, Bob, Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/summaries/page/links/2/text",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/summaries/page/links/2/href",
+      "mkdocs": "mailto:carol@example.test",
+      "zensical": "mailto:canonical@example.test",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/summaries/site/text",
+      "mkdocs": "Alice Bob Carol",
+      "zensical": "Alice Bob Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/summaries/site/links/2/text",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/summaries/site/links/2/href",
+      "mkdocs": "mailto:carol@example.test",
+      "zensical": "mailto:canonical@example.test",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/summaries/site/items/2",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/inline/0/text",
+      "mkdocs": "Alice, Bob, Carol",
+      "zensical": "Alice, Bob, Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/inline/0/links/2/text",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/inline/0/links/2/href",
+      "mkdocs": "mailto:carol@example.test",
+      "zensical": "mailto:canonical@example.test",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/inline/1/text",
+      "mkdocs": "Alice Bob Carol",
+      "zensical": "Alice Bob Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/inline/1/links/2/text",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/inline/1/links/2/href",
+      "mkdocs": "mailto:carol@example.test",
+      "zensical": "mailto:canonical@example.test",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    },
+    {
+      "path": "/pages/index.html/inline/1/items/2",
+      "mkdocs": "Carol",
+      "zensical": "Canonical Carol",
+      "reason": "Mailmap identities are applied to co-author trailers by native; upstream retains the trailer name and email."
+    }
+  ]
+}

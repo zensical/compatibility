@@ -728,6 +728,7 @@ mkdocs==1.6.1 \
     #   mkdocs-autorefs
     #   mkdocs-awesome-nav
     #   mkdocs-exclude
+    #   mkdocs-git-authors-plugin
     #   mkdocs-github-admonitions-plugin
     #   mkdocs-include-markdown-plugin
     #   mkdocs-literate-nav
@@ -777,6 +778,10 @@ mkdocs-get-deps==0.2.2 \
     --hash=sha256:8ee8d5f316cdbbb2834bc1df6e69c08fe769a83e040060de26d3c19fad3599a1 \
     --hash=sha256:e7878cbeac04860b8b5e0ca31d3abad3df9411a75a32cde82f8e44b6c16ff650
     # via mkdocs
+mkdocs-git-authors-plugin==0.10.0 \
+    --hash=sha256:28421a99c3e872a8e205674bb80ec48524838243e5f59eaf9bd97df103e38901 \
+    --hash=sha256:29d1973b2835663d79986fb756e02f1f0ff3fe35c278e993206bd3c550c205e4
+    # via -r requirements/mkdocs.in
 mkdocs-github-admonitions-plugin==0.1.1 \
     --hash=sha256:7f81520a0681b9955952d73b21ce99b923921830b6b6d1ace9b3fb95cd1fb61f \
     --hash=sha256:824dc821764171943c1043c88218d4af0329693870ba9be657f890d484a0aa85

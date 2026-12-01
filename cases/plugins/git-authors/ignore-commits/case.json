@@ -1,0 +1,86 @@
+{
+  "plugins": [
+    "git-authors"
+  ],
+  "check": "git-authors",
+  "warm": true,
+  "purpose": "A deterministic ignored revision is supplied through the plugin setting and previous surviving-line ownership is restored.",
+  "git": [
+    {
+      "author": "Alice",
+      "email": "alice@example.test",
+      "date": "2024-01-01T12:34:56+0200",
+      "message": "Create documentation",
+      "paths": [
+        "docs"
+      ]
+    },
+    {
+      "author": "Bob",
+      "email": "bob@example.test",
+      "date": "2024-02-02T01:02:03-0500",
+      "message": "Update surviving line",
+      "paths": [
+        "docs"
+      ],
+      "mutations": [
+        {
+          "path": "docs/index.md",
+          "before": "Bob changes.",
+          "after": "Bob authored."
+        }
+      ]
+    },
+    {
+      "author": "Carol",
+      "email": "carol@example.test",
+      "date": "2024-03-03T00:00:00Z",
+      "message": "Reword heading",
+      "paths": [
+        "docs"
+      ],
+      "mutations": [
+        {
+          "path": "docs/index.md",
+          "before": "# Authors",
+          "after": "# Reworded"
+        }
+      ],
+      "revision_file": "ignored.txt"
+    }
+  ],
+  "assertions": [
+    {
+      "path": "/pages/index.html/info/page_authors",
+      "count": 2
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/name",
+      "value": "Alice"
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/lines",
+      "value": 6
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/lines_all_pages",
+      "value": 7
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/1/name",
+      "value": "Bob"
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/1/lines",
+      "value": 1
+    },
+    {
+      "path": "/pages/index.html/inline",
+      "count": 2
+    },
+    {
+      "path": "/pages/index.html/unresolved",
+      "value": []
+    }
+  ]
+}

@@ -74,6 +74,7 @@ from passing. A homepage must also exist in every successful build.
 | `purpose` | Behavior or interaction the fixture exercises |
 | `environment` | Optional `MIKE_DOCS_VERSION` for versioned builds; the inherited value is cleared |
 | `seed` | Repository-owned inputs copied to each project's cache |
+| `git` | Ordered deterministic commits created independently in each copied project; `[]` explicitly selects no repository |
 | `pixel_budgets` | Social per-card mean RGB allowance and reason; default 1 |
 | `pixel_differences` | Social exact decoded RGBA hash pair and reason |
 | `http` | Local fixture directory, response overrides, per-phase request contracts, and privacy output/cache probes |
@@ -202,3 +203,28 @@ Privacy output is observed by `privacy`. Marked elements, downloaded bytes, CSS 
 Image optimization is observed by `optimize`. Published fixture assets, decoded image properties, encoder settings, source preservation, marked image URLs, and cache population are compared. Sources and optional cache directories are declared in `project/optimize-probes.json`. Extractor boundaries and fixture selection are described in [image optimization coverage](optimize.md).
 
 Meta descriptions are observed by `meta-descriptions`. Authored metadata, rendered head tags, CSV headers, URLs, and decoded fields are retained. CSV row order is excluded; duplicate rows and exact field text are retained.
+
+
+## Git histories
+
+An optional `git` list is provided for fixtures that need committed source history. Each entry must specify `author`, `email`, `date`, `message`, and project-relative `paths` to stage. Optional `mutations` are applied with the standard mutation syntax before the commit. With `revision_file`, the resulting commit hash is written to a project-relative file for settings such as `ignore_commits`.
+
+```json
+{
+  "git": [
+    {
+      "author": "Alice",
+      "email": "alice@example.test",
+      "date": "2024-01-01T12:34:56+0200",
+      "message": "Create documentation",
+      "paths": ["docs"]
+    }
+  ]
+}
+```
+
+Git must be available on `PATH`. Host Git configuration, hooks, signing, and identity are excluded from fixture creation. Both author and committer timestamps are fixed. In Git-enabled cases, discovery by the builders is stopped at the copied project's parent so the suite's own history cannot be used. Missing-repository cases are declared with `git: []`.
+
+A mutation step can include `commit` with the same entry format. Step file edits are applied before the commit. A step containing only `commit` is supported, so a pending edit can be committed without another source change. This behavior is checked by the git-authors lifecycle case.
+
+The authorship extractor and its normalization boundaries are described in [Git authors coverage](git-authors.md).

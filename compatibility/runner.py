@@ -34,7 +34,7 @@ import shutil
 import signal
 import subprocess
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 import yaml
 
@@ -431,7 +431,8 @@ def mutate(project: Path, step: dict) -> None:
     else:
         before = path.read_text(encoding="utf-8")
         assert before.count(step["before"]) == 1, "mutation must match once"
-        path.write_text(before.replace(step["before"], step["after"]), encoding="utf-8")
+        # LF source lines are preserved so Git blame counts are stable on Windows.
+        path.write_text(before.replace(step["before"], step["after"]), encoding="utf-8", newline="\n")
 
 
 def validate_history(commits: list[dict]) -> None:
@@ -444,8 +445,9 @@ def validate_history(commits: list[dict]) -> None:
         paths = commit.get("paths")
         assert isinstance(paths, list) and paths, "Git commits require explicit paths"
         for name in [*paths, *([commit["revision_file"]] if "revision_file" in commit else [])]:
-            path = Path(name)
-            assert name and not path.is_absolute() and path.parts and ".git" not in path.parts and ".." not in path.parts, "Git path escapes project"
+            # Both path syntaxes are checked so fixture validation is independent of the host OS.
+            for path in (PurePosixPath(name), PureWindowsPath(name)):
+                assert name and not path.anchor and path.parts and ".git" not in path.parts and ".." not in path.parts, "Git path escapes project"
         assert isinstance(commit.get("mutations", []), list), "Git mutations must be a list"
 
 
@@ -479,7 +481,7 @@ def commit_history(project: Path, commit: dict) -> None:
         path = project / commit["revision_file"]
         assert path.resolve().is_relative_to(project.resolve()), "Git revision file escapes project"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(git_command(project, "rev-parse", "HEAD") + "\n", encoding="utf-8")
+        path.write_text(git_command(project, "rev-parse", "HEAD") + "\n", encoding="utf-8", newline="\n")
 
 
 def prepare_history(project: Path, commits: list[dict]) -> None:

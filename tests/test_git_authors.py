@@ -25,6 +25,7 @@
 
 import copy
 import json
+from pathlib import Path
 
 import pytest
 
@@ -175,7 +176,16 @@ def history():
     ]
 
 
-def test_git_histories_are_independent_reproducible_and_ignore_host_identity(tmp_path, monkeypatch):
+@pytest.mark.parametrize("default_newline", ["\n", "\r\n"])
+def test_git_histories_are_independent_reproducible_and_ignore_host_identity(tmp_path, monkeypatch, default_newline):
+    # Windows newline translation is simulated so source byte regressions are detected on every OS.
+    write_text = Path.write_text
+
+    def write_with_default_newline(path, data, *args, **kwargs):
+        kwargs.setdefault("newline", default_newline)
+        return write_text(path, data, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", write_with_default_newline)
     monkeypatch.setenv("GIT_DIR", str(tmp_path / "wrong-repository"))
     monkeypatch.setenv("GIT_AUTHOR_NAME", "Wrong author")
     monkeypatch.setenv("GIT_COMMITTER_DATE", "invalid inherited date")
@@ -183,14 +193,17 @@ def test_git_histories_are_independent_reproducible_and_ignore_host_identity(tmp
     for name in ("mkdocs", "zensical"):
         project = tmp_path / name
         (project / "docs").mkdir(parents=True)
-        (project / "docs/index.md").write_text("# Original\n", encoding="utf-8")
+        (project / "docs/index.md").write_text("# Original\n\nAlice line.\n", encoding="utf-8", newline="\n")
 
         runner.prepare_history(project, history())
 
         hashes.append(runner.git_command(project, "rev-parse", "HEAD"))
-        assert (project / "ignored.txt").read_text().strip() == hashes[-1]
+        assert (project / "ignored.txt").read_bytes() == (hashes[-1] + "\n").encode("utf-8")
         assert runner.git_command(project, "log", "-1", "--format=%an|%ae|%aI") == "Bob|bob@example.test|2024-02-02T01:02:03-05:00"
-        assert runner.git_command(project, "show", "HEAD:docs/index.md") == "# Revised"
+
+        # LF source bytes, including empty lines, must be preserved through mutation and commit.
+        assert (project / "docs/index.md").read_bytes() == b"# Revised\n\nAlice line.\n"
+        assert runner.git_command(project, "show", "HEAD:docs/index.md") == "# Revised\n\nAlice line."
 
     assert hashes[0] == hashes[1]
 
@@ -212,10 +225,11 @@ def test_commit_checkpoint_records_a_pending_edit_without_another_source_change(
     assert runner.git_command(tmp_path, "log", "-1", "--format=%an") == "Carol"
 
 
-@pytest.mark.parametrize("path", ["../outside", ".git/config", "/absolute", "."])
-def test_git_fixture_paths_must_stay_inside_the_project(path):
+@pytest.mark.parametrize("path", ["../outside", ".git/config", "/absolute", ".", r"\rooted", r"C:\absolute", "C:relative", r"\\server\share\file", r"..\outside", r".git\config"])
+@pytest.mark.parametrize("field", ["paths", "revision_file"])
+def test_git_fixture_paths_must_stay_inside_the_project(path, field):
     commits = history()
-    commits[0]["paths"] = [path]
+    commits[0][field] = [path] if field == "paths" else path
 
     with pytest.raises(AssertionError, match="Git path escapes project"):
         runner.validate_history(commits)

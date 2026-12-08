@@ -1,0 +1,10 @@
+site_name: Notebook compatibility
+site_url: https://example.test/docs/
+use_directory_urls: true
+theme:
+  name: material
+  font: false
+  custom_dir: overrides
+plugins:
+- mkdocs-jupyter:
+    include_source: true

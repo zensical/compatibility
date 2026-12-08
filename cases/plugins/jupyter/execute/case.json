@@ -1,0 +1,41 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "execute",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/outputs",
+      "value": [
+        "COMPAT_EXECUTED FIRST"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "edit-source",
+      "path": "docs/demo.ipynb",
+      "before": "COMPAT_EXECUTED",
+      "after": "COMPAT_REFRESHED",
+      "changed": true,
+      "assertions": [
+        {
+          "path": "/pages/demo~1index.html/outputs",
+          "value": [
+            "COMPAT_REFRESHED FIRST"
+          ]
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    }
+  ]
+}

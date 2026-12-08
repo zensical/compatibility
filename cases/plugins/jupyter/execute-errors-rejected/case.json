@@ -1,0 +1,12 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": false,
+  "purpose": "execute-errors-rejected",
+  "failure": {
+    "mkdocs": "COMPAT_ERROR",
+    "zensical": "COMPAT_ERROR"
+  }
+}

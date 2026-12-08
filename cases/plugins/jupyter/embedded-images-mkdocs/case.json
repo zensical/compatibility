@@ -1,0 +1,131 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "embedded-images-mkdocs",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/images",
+      "count": 2
+    }
+  ],
+  "steps": [
+    {
+      "name": "edit-image",
+      "path": "docs/image.svg",
+      "before": "FIRST",
+      "after": "SECOND",
+      "changed": {
+        "mkdocs": false,
+        "zensical": true
+      },
+      "differences": [
+        {
+          "path": "/pages/demo~1index.html/source",
+          "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+          "zensical": null,
+          "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+        },
+        {
+          "path": "/pages/demo~1index.html/mathjax",
+          "mkdocs": {
+            "url": "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+          },
+          "zensical": null,
+          "reason": "Math rendering is owned by site extensions and JavaScript in native site Markdown mode; the upstream loader is always injected."
+        },
+        {
+          "path": "/pages/demo~1index.html/images/0/source",
+          "mkdocs": "https://example.test/docs/image.svg",
+          "zensical": {
+            "mime": "image/svg+xml",
+            "sha256": "90aa716e5f1f599baf97a73e5c389f5c7511e11c2d39b46dab6f7bef2ebd3882"
+          },
+          "reason": "Local images are also embedded by Zensical when site Markdown processing is enabled."
+        },
+        {
+          "path": "/pages/demo~1index.html/images/1/source",
+          "mkdocs": "https://example.test/docs/demo/image.svg",
+          "zensical": {
+            "mime": "image/svg+xml",
+            "sha256": "90aa716e5f1f599baf97a73e5c389f5c7511e11c2d39b46dab6f7bef2ebd3882"
+          },
+          "reason": "Local images are also embedded by Zensical when site Markdown processing is enabled."
+        }
+      ]
+    },
+    {
+      "name": "remove-image",
+      "path": "docs/image.svg",
+      "delete": true,
+      "changed": {
+        "mkdocs": true,
+        "zensical": true
+      },
+      "differences": [
+        {
+          "path": "/pages/demo~1index.html/source",
+          "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+          "zensical": null,
+          "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+        },
+        {
+          "path": "/pages/demo~1index.html/mathjax",
+          "mkdocs": {
+            "url": "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+          },
+          "zensical": null,
+          "reason": "Math rendering is owned by site extensions and JavaScript in native site Markdown mode; the upstream loader is always injected."
+        },
+        {
+          "path": "/pages/demo~1index.html/images/1/source",
+          "mkdocs": "https://example.test/docs/demo/image.svg",
+          "zensical": "https://example.test/docs/image.svg",
+          "reason": "Raw HTML image URLs are resolved relative to the notebook source in native site Markdown."
+        },
+        {
+          "path": "/pages/demo~1index.html/images/0/source",
+          "mkdocs": "https://example.test/docs/demo/image.svg",
+          "zensical": "https://example.test/docs/image.svg",
+          "reason": "Missing Markdown image URLs are retained relative to the rendered page upstream and rebased from the source directory natively."
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    },
+    {
+      "path": "/pages/demo~1index.html/mathjax",
+      "mkdocs": {
+        "url": "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+      },
+      "zensical": null,
+      "reason": "Math rendering is owned by site extensions and JavaScript in native site Markdown mode; the upstream loader is always injected."
+    },
+    {
+      "path": "/pages/demo~1index.html/images/0/source",
+      "mkdocs": "https://example.test/docs/image.svg",
+      "zensical": {
+        "mime": "image/svg+xml",
+        "sha256": "b3ee068ba61a44f645716aecb64beae0c435cae2e6d03839d796f2e634b02c77"
+      },
+      "reason": "Local images are also embedded by Zensical when site Markdown processing is enabled."
+    },
+    {
+      "path": "/pages/demo~1index.html/images/1/source",
+      "mkdocs": "https://example.test/docs/demo/image.svg",
+      "zensical": {
+        "mime": "image/svg+xml",
+        "sha256": "b3ee068ba61a44f645716aecb64beae0c435cae2e6d03839d796f2e634b02c77"
+      },
+      "reason": "Local images are also embedded by Zensical when site Markdown processing is enabled."
+    }
+  ]
+}

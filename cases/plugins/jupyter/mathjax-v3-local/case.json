@@ -1,0 +1,33 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "mathjax-v3-local",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/mathjax/url",
+      "value": "https://example.test/docs/assets/v3/mathjax.js?x=1&y=2",
+      "engine": "zensical"
+    },
+    {
+      "path": "/pages/demo~1index.html/math",
+      "count": 2
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    },
+    {
+      "path": "/pages/demo~1index.html/mathjax/url",
+      "mkdocs": "https://example.test/docs/demo/assets/v3/mathjax.js?x=1&y=2",
+      "zensical": "https://example.test/docs/assets/v3/mathjax.js?x=1&y=2",
+      "reason": "The custom MathJax URL is rebased from the notebook source directory by Zensical."
+    }
+  ]
+}

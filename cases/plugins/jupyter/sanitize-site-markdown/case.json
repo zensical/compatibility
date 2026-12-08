@@ -1,0 +1,85 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "sanitize-site-markdown",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/unsafe_scripts",
+      "value": [],
+      "engine": "zensical"
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    },
+    {
+      "path": "/pages/demo~1index.html/mathjax",
+      "mkdocs": {
+        "url": "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+      },
+      "zensical": null,
+      "reason": "Math rendering is owned by site extensions and JavaScript in native site Markdown mode; the upstream loader is always injected."
+    },
+    {
+      "path": "/pages/demo~1index.html/headings",
+      "mkdocs": [
+        {
+          "id": "notebook",
+          "level": "h1",
+          "text": "Notebook"
+        }
+      ],
+      "zensical": [],
+      "reason": "Sanitization is applied to site Markdown and rich HTML outputs by Zensical, whereas active scripts are retained upstream."
+    },
+    {
+      "path": "/pages/demo~1index.html/markdown",
+      "mkdocs": [
+        "Notebook"
+      ],
+      "zensical": [
+        "<h1 id=\"notebook\">Notebook </h1>\n<script data-compat-unsafe=\"\" id=\"unsafe-markdown\">COMPAT_UNSAFE()</script>"
+      ],
+      "reason": "Sanitization is applied to site Markdown and rich HTML outputs by Zensical, whereas active scripts are retained upstream."
+    },
+    {
+      "path": "/pages/demo~1index.html/outputs",
+      "mkdocs": [
+        "COMPAT_SAFE"
+      ],
+      "zensical": [
+        "<script data-compat-unsafe id=\"unsafe-output\">COMPAT_UNSAFE()</script><p>COMPAT_SAFE</p>"
+      ],
+      "reason": "Sanitization is applied to site Markdown and rich HTML outputs by Zensical, whereas active scripts are retained upstream."
+    },
+    {
+      "path": "/pages/demo~1index.html/tokens",
+      "mkdocs": [
+        "COMPAT_INPUT",
+        "COMPAT_SAFE"
+      ],
+      "zensical": [
+        "COMPAT_INPUT",
+        "COMPAT_SAFE",
+        "COMPAT_UNSAFE"
+      ],
+      "reason": "Sanitization is applied to site Markdown and rich HTML outputs by Zensical, whereas active scripts are retained upstream."
+    },
+    {
+      "path": "/pages/demo~1index.html/unsafe_scripts",
+      "mkdocs": [
+        "unsafe-markdown",
+        "unsafe-output"
+      ],
+      "zensical": [],
+      "reason": "Sanitization is applied to site Markdown and rich HTML outputs by Zensical, whereas active scripts are retained upstream."
+    }
+  ]
+}

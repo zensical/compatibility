@@ -1,0 +1,12 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": false,
+  "failure": {
+    "mkdocs": "unsupported_notebook_trait",
+    "zensical": "unsupported_notebook_trait"
+  },
+  "purpose": "Unknown nbconvert exporter traits are rejected with a named configuration diagnostic."
+}

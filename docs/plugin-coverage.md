@@ -25,7 +25,7 @@ IN THE SOFTWARE.
 
 # Plugin coverage
 
-All 27 plugins from the [published compatibility list](https://zensical.org/docs/compatibility/mkdocs/plugins/index.md) are covered. The list was checked on 2026-10-07. Coverage is also provided for development support of `mkdocs-nav-weight`, `markdownextradata`, `include-markdown`, `meta-descriptions`, `optimize`, and `privacy`.
+All 27 plugins from the [published compatibility list](https://zensical.org/docs/compatibility/mkdocs/plugins/index.md) are covered. The list was checked on 2026-10-07. Coverage is also provided for development support of `mkdocs-nav-weight`, `markdownextradata`, `include-markdown`, `meta-descriptions`, `optimize`, `privacy`, and `mkdocs-jupyter`.
 
 Each project is built through both public CLIs in separate environments. Observable contracts are checked before the complete semantic manifests are compared. Cold and unchanged warm builds are checked in the new cases. Focused input changes are applied without a clean build where mutation steps are declared.
 
@@ -127,6 +127,28 @@ The cases can be selected against a development candidate:
 
 ```sh
 .venv/bin/python -m pytest tests/test_plugins.py --combinations -k meta-descriptions --zensical-python=../zensical-zensical/.venv/bin/python
+```
+
+## Notebook settings
+
+The notebook baseline is pinned to `mkdocs-jupyter==0.27.0`. Matching nbconvert, Jupytext, and IPython kernel versions are locked for both builders. The upstream plugin is installed only in the MkDocs environment; notebook runtime dependencies must also be installed in development candidates.
+
+Thirty isolated cases are provided under `cases/plugins/jupyter/`. Saved outputs, Python and Markdown Jupytext sources, include/ignore patterns, and source/data downloads are checked. Unicode and fragment characters in source download URLs are retained as an explicit encoding contract.
+
+First-cell page metadata, cell-local attachments, site Markdown extensions, and cross-cell reference definitions are checked. Input and prompt visibility, all four tag-removal options, empty removal lists, exporter exclusions, and invalid exporter options are covered.
+
+Notebook execution is checked with a named Python kernel, notebook-relative data reads, execution exclusions, and allowed or rejected errors. Unchanged warm output and source edits are checked. These build checks do not prove that a particular internal cache hit occurred.
+
+Local embedded image bytes are fingerprinted before and after edits and deletion. Custom template includes are edited without a clean build. MathJax 2, the default MathJax 4 URL, a relative MathJax 3 component URL, explicit dark themes, and saved widget views/state are observed.
+
+The `notebooks` extractor retains page metadata, headings, TOC targets, code, output, images, links, prompts, math regions, runtime URLs, and published source/data hashes. Theme controls, stylesheet bytes, generated UUIDs, and JavaScript implementations are excluded. Browser math/widget execution, theme switching, instant navigation, and HTTP watch behavior are outside these build contracts.
+
+Intentional differences are accepted only at exact JSON pointers. Unpublished source URLs, Jupytext format metadata, site-owned math rendering, native image embedding, URL rebasing, and sanitization differences are documented in [Observed differences](differences.md). Upstream empty-tag-list rejection is accepted only with its specific diagnostic and successful native output.
+
+The cases can be selected against the notebook development branch:
+
+```sh
+.venv/bin/python -m pytest tests/test_plugins.py -k jupyter --zensical-python=../zensical-zensical/.venv/bin/python
 ```
 
 ## Observation boundaries

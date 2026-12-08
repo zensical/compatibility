@@ -1,0 +1,49 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "custom-template",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/tokens",
+      "value": [
+        "COMPAT_FIRST",
+        "COMPAT_INPUT",
+        "COMPAT_MARKDOWN",
+        "COMPAT_SAVED",
+        "COMPAT_TEMPLATE"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "edit-template-include",
+      "path": "templates/label.html.j2",
+      "before": "COMPAT_FIRST",
+      "after": "COMPAT_SECOND",
+      "changed": true,
+      "assertions": [
+        {
+          "path": "/pages/demo~1index.html/tokens",
+          "value": [
+            "COMPAT_INPUT",
+            "COMPAT_MARKDOWN",
+            "COMPAT_SAVED",
+            "COMPAT_SECOND",
+            "COMPAT_TEMPLATE"
+          ]
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    }
+  ]
+}

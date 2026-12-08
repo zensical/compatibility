@@ -66,3 +66,9 @@ tabulate==0.10.0
 
 # Automatic page descriptions are compared against the upstream plugin.
 mkdocs-meta-descriptions-plugin==4.1.0
+
+# Notebook conversion and execution are compared with the upstream plugin.
+mkdocs-jupyter==0.27.0
+nbconvert==7.17.2
+jupytext==1.19.8
+ipykernel==7.4.0

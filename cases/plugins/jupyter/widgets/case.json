@@ -1,0 +1,30 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "widgets",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/requirejs",
+      "value": true
+    },
+    {
+      "path": "/pages/demo~1index.html/widget_views/0/model_id",
+      "value": "slider"
+    },
+    {
+      "path": "/pages/demo~1index.html/widget_states/0/state/slider/state/value",
+      "value": 5
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    }
+  ]
+}

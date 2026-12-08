@@ -1,0 +1,18 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": false,
+  "purpose": "empty-tags",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/inputs",
+      "count": 1
+    }
+  ],
+  "failure": {
+    "mkdocs": "IndexError|list index out of range"
+  },
+  "reason": "Empty removal lists are accepted by Zensical; the upstream plugin indexes the first item unconditionally."
+}

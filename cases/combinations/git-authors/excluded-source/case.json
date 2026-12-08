@@ -1,0 +1,70 @@
+{
+  "plugins": [
+    "exclude",
+    "git-authors"
+  ],
+  "check": "git-authors",
+  "warm": true,
+  "purpose": "File exclusion is applied before surviving-line aggregation; excluded source lines do not enter site totals.",
+  "git": [
+    {
+      "author": "Alice",
+      "email": "alice@example.test",
+      "date": "2024-01-01T12:34:56+0200",
+      "message": "Create documentation",
+      "paths": [
+        "docs"
+      ]
+    },
+    {
+      "author": "Bob",
+      "email": "bob@example.test",
+      "date": "2024-02-02T01:02:03-0500",
+      "message": "Update surviving line",
+      "paths": [
+        "docs"
+      ],
+      "mutations": [
+        {
+          "path": "docs/index.md",
+          "before": "Bob changes.",
+          "after": "Bob authored."
+        }
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "path": "/pages/index.html/info/page_authors",
+      "count": 2
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/name",
+      "value": "Alice"
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/lines",
+      "value": 6
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/lines_all_pages",
+      "value": 7
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/1/name",
+      "value": "Bob"
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/1/lines",
+      "value": 1
+    },
+    {
+      "path": "/pages/index.html/inline",
+      "count": 2
+    },
+    {
+      "path": "/pages/index.html/unresolved",
+      "value": []
+    }
+  ]
+}

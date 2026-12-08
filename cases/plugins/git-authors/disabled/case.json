@@ -1,0 +1,26 @@
+{
+  "plugins": [
+    "git-authors"
+  ],
+  "check": "git-authors",
+  "warm": true,
+  "purpose": "Authorship is disabled without requiring a repository; placeholders and missing template variables are retained.",
+  "git": [],
+  "assertions": [
+    {
+      "path": "/pages/index.html/info",
+      "value": null
+    },
+    {
+      "path": "/pages/index.html/summaries/page/text",
+      "value": "__UNDEFINED__"
+    },
+    {
+      "path": "/pages/index.html/unresolved",
+      "value": [
+        "{{ git_page_authors }}",
+        "{{ git_site_authors }}"
+      ]
+    }
+  ]
+}

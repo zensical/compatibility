@@ -1,0 +1,13 @@
+{
+  "plugins": [
+    "git-authors"
+  ],
+  "check": "git-authors",
+  "warm": true,
+  "purpose": "Missing Git history is rejected by both CLIs when fallback is disabled.",
+  "git": [],
+  "failure": {
+    "mkdocs": "not a git repository",
+    "zensical": "fallback_to_empty"
+  }
+}

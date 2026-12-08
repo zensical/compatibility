@@ -1,0 +1,53 @@
+{
+  "plugins": [
+    "git-authors"
+  ],
+  "check": "git-authors",
+  "warm": true,
+  "purpose": "Minor contributors are filtered from pages without changing site totals or single-author pages.",
+  "git": [
+    {
+      "author": "Alice",
+      "email": "alice@example.test",
+      "date": "2024-01-01T12:34:56+0200",
+      "message": "Create documentation",
+      "paths": [
+        "docs"
+      ]
+    },
+    {
+      "author": "Bob",
+      "email": "bob@example.test",
+      "date": "2024-02-02T01:02:03-0500",
+      "message": "Update surviving line",
+      "paths": [
+        "docs"
+      ],
+      "mutations": [
+        {
+          "path": "docs/index.md",
+          "before": "Bob changes.",
+          "after": "Bob authored."
+        }
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "path": "/pages/index.html/info/page_authors",
+      "count": 1
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/name",
+      "value": "Alice"
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/contribution",
+      "value": "85.71%"
+    },
+    {
+      "path": "/pages/index.html/info/site_authors",
+      "count": 2
+    }
+  ]
+}

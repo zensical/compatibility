@@ -5,12 +5,12 @@ Each case builds the same project through both public CLIs in separate
 environments and checks the generated output.
 
 The suite covers publishing, navigation, API references, tags, metadata,
-search, meta descriptions, exclusion, minification, image optimization, privacy and audio/video, with isolated plugin cases, opt-in
+search, meta descriptions, Git authorship, exclusion, minification, image optimization, privacy and audio/video, with isolated plugin cases, opt-in
 combinations and HTTP lifecycle checks.
 
 ## Run locally
 
-Requires uv and Python 3.12 or newer. Social tests need Cairo and FriBiDi
+Requires uv and Python 3.12 or newer. Git must be available on `PATH` for authorship cases. Social tests need Cairo and FriBiDi
 (`sudo apt-get install libcairo2 libfribidi0` on Linux, `brew install cairo fribidi`
 on macOS). FriBiDi enables Pillow's Raqm text layout; its basic fallback renders
 different typography. On macOS, expose both libraries before running:
@@ -104,6 +104,7 @@ Put plugin interactions under `cases/combinations/`; these run with
 [the expansion analysis](docs/expansion.md) for coverage priorities.
 See [media coverage](docs/media.md) for the audio/video cases and playback checks.
 Privacy settings, local HTTP fixtures, cache probes, and plugin combinations are described in [privacy coverage](docs/privacy.md).
+Authorship fixtures, deterministic Git histories, and comparison boundaries are described in [Git authors coverage](docs/git-authors.md).
 Coverage of documented and development plugins is listed in
 [plugin coverage](docs/plugin-coverage.md), including settings and observation boundaries.
 

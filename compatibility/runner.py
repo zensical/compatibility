@@ -34,12 +34,13 @@ import shutil
 import signal
 import subprocess
 import time
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 import yaml
 
 from compatibility import (
     blog,
+    git_authors,
     macros,
     media,
     meta_descriptions,
@@ -57,6 +58,7 @@ from scripts.prepare_fonts import prepare_fonts
 EXTRACTORS = {
     **CHECKS,
     "blog": blog.extract,
+    "git-authors": git_authors.extract,
     "media": media.extract,
     "social": social.extract,
     "search": search.extract,
@@ -306,6 +308,11 @@ def validate_case(case: Path, root: Path) -> dict:
         assert not (case / "project" / name).exists(), (
             f"generated fixture input: {name}"
         )
+    validate_history(spec.get("git", []))
+    for step in spec.get("steps", []):
+        if "commit" in step:
+            assert spec.get("git"), "commit steps require a Git history"
+            validate_history([step["commit"]])
     privacy.validate(case, spec)
     return spec
 
@@ -424,7 +431,65 @@ def mutate(project: Path, step: dict) -> None:
     else:
         before = path.read_text(encoding="utf-8")
         assert before.count(step["before"]) == 1, "mutation must match once"
-        path.write_text(before.replace(step["before"], step["after"]), encoding="utf-8")
+        # LF source lines are preserved so Git blame counts are stable on Windows.
+        path.write_text(before.replace(step["before"], step["after"]), encoding="utf-8", newline="\n")
+
+
+def validate_history(commits: list[dict]) -> None:
+    """Validate deterministic commit identities and project-relative paths."""
+    assert isinstance(commits, list), "git must be a list of commits"
+    for commit in commits:
+        assert set(commit) <= {"author", "email", "date", "message", "paths", "mutations", "revision_file"}, "unknown Git fixture option"
+        for name in ("author", "email", "date", "message"):
+            assert isinstance(commit.get(name), str) and commit[name].strip(), f"Git commits require {name}"
+        paths = commit.get("paths")
+        assert isinstance(paths, list) and paths, "Git commits require explicit paths"
+        for name in [*paths, *([commit["revision_file"]] if "revision_file" in commit else [])]:
+            # Both path syntaxes are checked so fixture validation is independent of the host OS.
+            for path in (PurePosixPath(name), PureWindowsPath(name)):
+                assert name and not path.anchor and path.parts and ".git" not in path.parts and ".." not in path.parts, "Git path escapes project"
+        assert isinstance(commit.get("mutations", []), list), "Git mutations must be a list"
+
+
+def git_command(project: Path, *args: str, identity: dict | None = None) -> str:
+    """Run Git without inherited repository state, hooks, signing, or identity."""
+    env = {name: value for name, value in process_environment().items() if not name.startswith("GIT_")}
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, LC_ALL="C")
+    if identity is not None:
+        env.update(
+            GIT_AUTHOR_NAME=identity["author"], GIT_AUTHOR_EMAIL=identity["email"],
+            GIT_COMMITTER_NAME=identity["author"], GIT_COMMITTER_EMAIL=identity["email"],
+            GIT_AUTHOR_DATE=identity["date"], GIT_COMMITTER_DATE=identity["date"],
+        )
+    result = subprocess.run(
+        ["git", "-c", "core.hooksPath=" + os.devnull, "-c", "commit.gpgsign=false", "-c", "core.autocrlf=false", "-C", str(project), *args],
+        env=env, capture_output=True, text=True, encoding="utf-8", timeout=30, check=False,
+    )
+    assert result.returncode == 0, f"Git fixture failed: {args}\n{result.stdout}{result.stderr}"
+    return result.stdout.rstrip("\n")
+
+
+def commit_history(project: Path, commit: dict) -> None:
+    """Apply fixture mutations and record one commit with a fixed identity."""
+    for change in commit.get("mutations", []):
+        mutate(project, change)
+    for name in commit["paths"]:
+        assert (project / name).resolve().is_relative_to(project.resolve()), "Git path escapes project"
+    git_command(project, "add", "--", *commit["paths"])
+    git_command(project, "commit", "-qm", commit["message"], identity=commit)
+    if "revision_file" in commit:
+        path = project / commit["revision_file"]
+        assert path.resolve().is_relative_to(project.resolve()), "Git revision file escapes project"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(git_command(project, "rev-parse", "HEAD") + "\n", encoding="utf-8", newline="\n")
+
+
+def prepare_history(project: Path, commits: list[dict]) -> None:
+    """Create an independent repository for one copied builder project."""
+    validate_history(commits)
+    git_command(project, "init", "-q", "--initial-branch=main", "--template=")
+    for commit in commits:
+        commit_history(project, commit)
 
 
 def run_case(
@@ -443,6 +508,8 @@ def _run_case(
         project = output / engine
         shutil.copytree(case / "project", project)
         projects[engine] = project
+        if spec.get("git"):
+            prepare_history(project, spec["git"])
         if remote is not None:
             remote.prepare(project)
     sources = {
@@ -485,9 +552,16 @@ def _run_case(
         if any(key in step for key in ("path", "copy", "remove")):
             for project in projects.values():
                 mutate(project, step)
+        if "commit" in step:
+            for project in projects.values():
+                commit_history(project, step["commit"])
         outcomes = {}
         for engine, python in interpreters.items():
             before = remote.snapshot() if remote is not None else None
+            environment = spec.get("environment", {}) | (remote.environment() if remote is not None else {})
+            if "git" in spec:
+                # Fixture discovery is stopped before the suite's own repository.
+                environment.update(GIT_CEILING_DIRECTORIES=str(projects[engine].parent), GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
             outcomes[engine] = build(
                 python,
                 engine,
@@ -496,7 +570,7 @@ def _run_case(
                 clean=step.get("clean", False),
                 strict=spec.get("strict", True),
                 timeout=spec.get("timeout", 120),
-                environment=spec.get("environment", {}) | (remote.environment() if remote is not None else {}),
+                environment=environment,
             )
             if remote is not None:
                 remote.record(before, phase, engine, step["name"], successful=outcomes[engine]["exit_code"] == 0)

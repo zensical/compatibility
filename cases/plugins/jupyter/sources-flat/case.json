@@ -1,0 +1,18 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "sources-flat",
+  "assertions": [
+    {
+      "path": "/pages/demo.html/source",
+      "value": "https://example.test/docs/demo.ipynb"
+    },
+    {
+      "path": "/downloads",
+      "count": 2
+    }
+  ]
+}

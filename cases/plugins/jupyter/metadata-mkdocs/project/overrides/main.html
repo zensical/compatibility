@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+{{ super() }}
+<script type="application/json" id="compatibility-notebook">{
+"title": {{ page.title | tojson }}, "meta": {{ page.meta | tojson }},
+"toc": [{% for item in page.toc recursive %}{"title": {{ item.title | tojson }}, "url": {{ item.url | tojson }}, "level": {{ item.level | tojson }}, "children": [{% if item.children %}{{ loop(item.children) }}{% endif %}]}{% if not loop.last %},{% endif %}{% endfor %}]
+}</script>
+{% if page.nb_url is defined and page.nb_url %}<a data-notebook-source href="{{ page.nb_url }}">Download notebook</a>{% endif %}
+{% endblock %}

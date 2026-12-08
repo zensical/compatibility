@@ -1,0 +1,27 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "Unicode, spaces and fragment characters are encoded in published source download URLs.",
+  "assertions": [
+    {
+      "path": "/pages/caf\u00e9 #name~1index.html/source",
+      "engine": "zensical",
+      "value": "https://example.test/docs/caf%C3%A9%20%23name/caf%C3%A9%20%23name.ipynb"
+    },
+    {
+      "path": "/downloads",
+      "count": 1
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/caf\u00e9 #name~1index.html/source",
+      "mkdocs": "https://example.test/docs/caf%C3%A9%20%23name/caf\u00e9 #name.ipynb",
+      "zensical": "https://example.test/docs/caf%C3%A9%20%23name/caf%C3%A9%20%23name.ipynb",
+      "reason": "Reserved characters in the original source filename are percent-encoded by Zensical."
+    }
+  ]
+}

@@ -31,3 +31,8 @@ markdown-exec[ansi]==1.12.6
 pandas==2.3.3
 tabulate==0.10.0
 tzdata==2025.3 ; sys_platform == 'win32'
+
+# Notebook conversion and execution require separately installed runtimes.
+nbconvert==7.17.2
+jupytext==1.19.8
+ipykernel==7.4.0

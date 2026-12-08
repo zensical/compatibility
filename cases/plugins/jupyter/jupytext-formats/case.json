@@ -1,0 +1,46 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "jupytext-formats",
+  "assertions": [
+    {
+      "path": "/pages/script~1index.html/notebook",
+      "value": true
+    },
+    {
+      "path": "/pages/text~1index.html/notebook",
+      "value": true
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/script~1index.html/source",
+      "mkdocs": "https://example.test/docs/script/script.py",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    },
+    {
+      "path": "/pages/text~1index.html/source",
+      "mkdocs": "https://example.test/docs/text/text.md",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    },
+    {
+      "path": "/pages/text~1index.html/meta",
+      "mkdocs": {
+        "jupyter": {
+          "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3"
+          }
+        }
+      },
+      "zensical": {},
+      "reason": "Jupytext format metadata is retained as page metadata upstream; only first-cell page front matter is exposed natively."
+    }
+  ]
+}

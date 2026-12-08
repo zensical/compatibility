@@ -1,0 +1,64 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "visibility",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/inputs",
+      "value": []
+    },
+    {
+      "path": "/pages/demo~1index.html/prompts",
+      "value": [
+        "Out[1]:"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "no-input",
+      "path": "mkdocs.yml",
+      "before": "show_input: false",
+      "after": "no_input: true",
+      "changed": true,
+      "assertions": [
+        {
+          "path": "/pages/demo~1index.html/inputs",
+          "value": []
+        },
+        {
+          "path": "/pages/demo~1index.html/prompts",
+          "value": []
+        }
+      ]
+    },
+    {
+      "name": "no-prompt",
+      "path": "mkdocs.yml",
+      "before": "no_input: true",
+      "after": "no_prompt: true",
+      "changed": true,
+      "assertions": [
+        {
+          "path": "/pages/demo~1index.html/inputs",
+          "count": 1
+        },
+        {
+          "path": "/pages/demo~1index.html/prompts",
+          "value": []
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    }
+  ]
+}

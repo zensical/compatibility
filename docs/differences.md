@@ -76,6 +76,13 @@ pairs live in `case.json`; changed or resolved pairs fail until reviewed.
 | Macros syntax diagnostics | The source line label is worded differently. The exact label pair, line number, error message, and source code are checked. |
 | Macros nested YAML | Earlier nested mapping keys are retained by MkDocs Macros and replaced by native. The exact missing-key difference is checked before xfail is reported. |
 | Macros local import errors | Import errors inside the default `main.py` are ignored by MkDocs Macros and rejected by native. Oracle output and the native dependency diagnostic are checked before xfail is reported. |
+| Notebook source downloads | Source URLs are omitted natively when `include_source` is disabled. Reserved source filename characters are percent-encoded when downloads are published. Exact URL pairs and source bytes are checked. |
+| Notebook Jupytext metadata | Jupytext kernel declarations are retained as page metadata upstream. Only first-cell page front matter is exposed by Zensical. Authored page metadata remains compared. |
+| Notebook site math | MathJax is always injected upstream. With site Markdown processing, math is owned by configured site extensions and JavaScript in Zensical. Exact loader presence and configured URLs remain observed. |
+| Notebook embedded images | Local images are also embedded in native site Markdown mode. Upstream image URLs remain external in that mode. Exact image URL/byte pairs and edit/deletion behavior are checked. Missing image URLs are rebased from the notebook source directory natively. |
+| Notebook MathJax URLs | Relative custom component URLs are rebased from the notebook source by Zensical and from the rendered page upstream. Exact resolved URLs are checked. |
+| Notebook sanitization | Active Markdown and rich-output scripts are retained upstream with site Markdown processing. Those scripts are escaped by Zensical's sanitization pass. Exact heading, text, output, script-presence, and token differences are checked. |
+| Notebook empty tag lists | An empty removal list is indexed unconditionally upstream. The specific `IndexError` diagnostic and successful native output are required. |
 
 ## Expansion findings
 

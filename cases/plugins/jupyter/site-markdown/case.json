@@ -1,0 +1,53 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "site-markdown",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/admonitions",
+      "value": [
+        "Site extension COMPAT_ADMONITION"
+      ]
+    },
+    {
+      "path": "/pages/demo~1index.html/links/0/url",
+      "value": "https://example.test/docs/target/#there"
+    }
+  ],
+  "steps": [
+    {
+      "name": "edit-markdown",
+      "path": "docs/demo.ipynb",
+      "before": "COMPAT_ADMONITION",
+      "after": "COMPAT_EDITED",
+      "changed": true,
+      "assertions": [
+        {
+          "path": "/pages/demo~1index.html/admonitions",
+          "value": [
+            "Site extension COMPAT_EDITED"
+          ]
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    },
+    {
+      "path": "/pages/demo~1index.html/mathjax",
+      "mkdocs": {
+        "url": "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"
+      },
+      "zensical": null,
+      "reason": "Math rendering is owned by site extensions and JavaScript in native site Markdown mode; the upstream loader is always injected."
+    }
+  ]
+}

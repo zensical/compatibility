@@ -1,0 +1,57 @@
+{
+  "plugins": [
+    "mkdocs-jupyter"
+  ],
+  "check": "notebooks",
+  "warm": true,
+  "purpose": "embedded-images-jupyter",
+  "assertions": [
+    {
+      "path": "/pages/demo~1index.html/images",
+      "count": 2
+    }
+  ],
+  "steps": [
+    {
+      "name": "edit-image",
+      "path": "docs/image.svg",
+      "before": "FIRST",
+      "after": "SECOND",
+      "changed": true
+    },
+    {
+      "name": "remove-image",
+      "path": "docs/image.svg",
+      "delete": true,
+      "changed": true,
+      "differences": [
+        {
+          "path": "/pages/demo~1index.html/source",
+          "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+          "zensical": null,
+          "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+        },
+        {
+          "path": "/pages/demo~1index.html/images/0/source",
+          "mkdocs": "https://example.test/docs/demo/image.svg",
+          "zensical": "https://example.test/docs/image.svg",
+          "reason": "Missing image URLs are rebased from the notebook source directory by Zensical."
+        },
+        {
+          "path": "/pages/demo~1index.html/images/1/source",
+          "mkdocs": "https://example.test/docs/demo/image.svg",
+          "zensical": "https://example.test/docs/image.svg",
+          "reason": "Missing image URLs are rebased from the notebook source directory by Zensical."
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/demo~1index.html/source",
+      "mkdocs": "https://example.test/docs/demo/demo.ipynb",
+      "zensical": null,
+      "reason": "The source URL is omitted by Zensical when include_source is disabled, so templates cannot offer an unpublished download."
+    }
+  ]
+}

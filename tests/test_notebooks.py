@@ -70,6 +70,22 @@ def test_notebook_extraction_retains_metadata_headings_code_and_outputs(tmp_path
     assert observed["source"] == "https://example.test/docs/guide/demo.ipynb"
 
 
+def test_prompt_display_styles_preserve_direction_and_execution_count(tmp_path):
+    # Upstream and native prompts use different spacing and punctuation.
+    site = page(tmp_path / "site")
+    html = (site / "index.html").read_text()
+    prompts = ('<div class="jp-InputPrompt">In&nbsp;[1]:</div>'
+               '<div class="jp-InputPrompt"><span>In </span>[1]</div>'
+               '<div class="jp-OutputPrompt">Out[2]:</div>'
+               '<div class="jp-InputPrompt">In&nbsp;[&nbsp;]:</div>'
+               '<div class="jp-InputPrompt">unexpected prompt</div>')
+    (site / "index.html").write_text(html.replace('<div class="jp-Notebook"', prompts + '<div class="jp-Notebook"'))
+
+    observed = extract(site)["pages"]["index.html"]["prompts"]
+
+    assert observed == ["In[1]", "In[1]", "Out[2]", "In[]", "unexpected prompt"]
+
+
 def test_copy_controls_are_excluded_but_changed_output_remains_visible(tmp_path):
     left = extract(page(tmp_path / "left"))
     right_site = page(tmp_path / "right", control="Different UI control")

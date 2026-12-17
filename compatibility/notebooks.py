@@ -51,6 +51,15 @@ def _output(node) -> str:
     return node.get_text().strip()
 
 
+def _prompt(node) -> str:
+    """Compare prompt direction and execution count across display styles."""
+    text = node.get_text().strip()
+    match = re.fullmatch(r"(In|Out)\s*\[\s*(\d*)\s*\]:?", text)
+    if match:
+        return f"{match.group(1)}[{match.group(2)}]"
+    return text
+
+
 def _toc(items: list) -> list:
     """Retain heading hierarchy while flattening the template's JSON probe."""
     result = []
@@ -99,7 +108,7 @@ def extract(site: Path) -> dict:
                 "markdown": [node.get_text(" ", strip=True) for node in wrapper.select(".jp-MarkdownCell")],
                 "inputs": [node.get_text().removesuffix("\n") for node in wrapper.select(".jp-InputArea pre")],
                 "outputs": [_output(node) for node in wrapper.select(".jp-OutputArea-output")],
-                "prompts": [node.get_text(strip=True) for node in wrapper.select(".jp-InputPrompt, .jp-OutputPrompt") if node.get_text(strip=True)],
+                "prompts": [_prompt(node) for node in wrapper.select(".jp-InputPrompt, .jp-OutputPrompt") if node.get_text(strip=True)],
                 "images": [{"source": _image(node.get("src", ""), base), "alt": node.get("alt"), "title": node.get("title")} for node in wrapper.select("img")],
                 "links": [{"text": node.get_text(" ", strip=True), "url": urljoin(base, node.get("href", ""))} for node in wrapper.select("a[href]")],
                 "admonitions": [node.get_text(" ", strip=True) for node in wrapper.select(".admonition")],

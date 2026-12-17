@@ -148,7 +148,7 @@ Notebook execution is checked with a named Python kernel, notebook-relative data
 
 Local embedded image bytes are fingerprinted before and after edits and deletion. Custom template includes are edited without a clean build. MathJax 2, the default MathJax 4 URL, a relative MathJax 3 component URL, explicit dark themes, and saved widget views/state are observed.
 
-The `notebooks` extractor retains page metadata, headings, TOC targets, code, output, images, links, prompts, math regions, runtime URLs, and published source/data hashes. Theme controls, stylesheet bytes, generated UUIDs, and JavaScript implementations are excluded. Browser math/widget execution, theme switching, instant navigation, and HTTP watch behavior are outside these build contracts.
+The `notebooks` extractor retains page metadata, headings, TOC targets, code, output, images, links, prompt direction and execution count, math regions, runtime URLs, and published source/data hashes. Prompt spacing and the upstream trailing colon are normalized because the native accessible prompt uses a different display format. Theme controls, stylesheet bytes, generated UUIDs, and JavaScript implementations are excluded. Browser math/widget execution, theme switching, instant navigation, and HTTP watch behavior are outside these build contracts.
 
 Intentional differences are accepted only at exact JSON pointers. Unpublished source URLs, Jupytext format metadata, site-owned math rendering, native image embedding, URL rebasing, and sanitization differences are documented in [Observed differences](differences.md). Upstream empty-tag-list rejection is accepted only with its specific diagnostic and successful native output.
 

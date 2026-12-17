@@ -66,3 +66,6 @@ tabulate==0.10.0
 
 # Automatic page descriptions are compared against the upstream plugin.
 mkdocs-meta-descriptions-plugin==4.1.0
+
+# Surviving-line authorship is compared against fixed local Git histories.
+mkdocs-git-authors-plugin==0.10.0

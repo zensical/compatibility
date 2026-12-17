@@ -1,0 +1,138 @@
+{
+  "plugins": [
+    "git-authors"
+  ],
+  "check": "git-authors",
+  "warm": true,
+  "purpose": "Ignored email contributions are omitted from pages; exact upstream zero-line site identities remain observable.",
+  "git": [
+    {
+      "author": "Alice",
+      "email": "alice@example.test",
+      "date": "2024-01-01T12:34:56+0200",
+      "message": "Create documentation",
+      "paths": [
+        "docs"
+      ]
+    },
+    {
+      "author": "Bob",
+      "email": "bob@example.test",
+      "date": "2024-02-02T01:02:03-0500",
+      "message": "Update surviving line",
+      "paths": [
+        "docs"
+      ],
+      "mutations": [
+        {
+          "path": "docs/index.md",
+          "before": "Bob changes.",
+          "after": "Bob authored."
+        }
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "path": "/pages/index.html/info/page_authors",
+      "count": 1
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/name",
+      "value": "Alice"
+    },
+    {
+      "path": "/pages/index.html/info/page_authors/0/contribution",
+      "value": "100.0%"
+    },
+    {
+      "path": "/pages/index.html/summaries/page/text",
+      "value": "Alice"
+    }
+  ],
+  "differences": [
+    {
+      "path": "/pages/guide~1index.html/info/site_authors",
+      "mkdocs_only": {
+        "contribution": "0.0%",
+        "contribution_all_pages": "0.0%",
+        "email": "bob@example.test",
+        "last_datetime": null,
+        "lines": 0,
+        "lines_all_pages": 0,
+        "name": "Bob"
+      },
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/guide~1index.html/summaries/site/text",
+      "mkdocs": "Alice (100.0%) Bob (0.0%)",
+      "zensical": "Alice (100.0%)",
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/guide~1index.html/summaries/site/links",
+      "mkdocs_only": {
+        "text": "Bob",
+        "href": "mailto:bob@example.test"
+      },
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/guide~1index.html/summaries/site/items",
+      "mkdocs_only": "Bob (0.0%)",
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/index.html/info/site_authors",
+      "mkdocs_only": {
+        "contribution": "0.0%",
+        "contribution_all_pages": "0.0%",
+        "email": "bob@example.test",
+        "last_datetime": null,
+        "lines": 0,
+        "lines_all_pages": 0,
+        "name": "Bob"
+      },
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/index.html/summaries/site/text",
+      "mkdocs": "Alice (100.0%) Bob (0.0%)",
+      "zensical": "Alice (100.0%)",
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/index.html/summaries/site/links",
+      "mkdocs_only": {
+        "text": "Bob",
+        "href": "mailto:bob@example.test"
+      },
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/index.html/summaries/site/items",
+      "mkdocs_only": "Bob (0.0%)",
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/index.html/inline/1/text",
+      "mkdocs": "Alice (100.0%) Bob (0.0%)",
+      "zensical": "Alice (100.0%)",
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/index.html/inline/1/links",
+      "mkdocs_only": {
+        "text": "Bob",
+        "href": "mailto:bob@example.test"
+      },
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    },
+    {
+      "path": "/pages/index.html/inline/1/items",
+      "mkdocs_only": "Bob (0.0%)",
+      "reason": "Ignored authors are omitted from native site output; upstream retains an identity with zero lines and contribution."
+    }
+  ]
+}

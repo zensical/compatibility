@@ -1,0 +1,50 @@
+{
+  "plugins": [
+    "git-authors"
+  ],
+  "check": "git-authors",
+  "warm": true,
+  "purpose": "Missing-repository fallback produces no authors; exact template-variable presence differences remain observed.",
+  "git": [],
+  "assertions": [
+    {
+      "path": "/pages/index.html/info",
+      "value": null
+    },
+    {
+      "path": "/pages/index.html/inline",
+      "count": 0
+    },
+    {
+      "path": "/pages/index.html/unresolved",
+      "value": []
+    }
+  ],
+  "strict": false,
+  "differences": [
+    {
+      "path": "/pages/guide~1index.html/summaries/page/text",
+      "mkdocs": "__UNDEFINED__",
+      "zensical": "",
+      "reason": "Empty summary variables are supplied by native on fallback; upstream leaves the template variables undefined."
+    },
+    {
+      "path": "/pages/guide~1index.html/summaries/site/text",
+      "mkdocs": "__UNDEFINED__",
+      "zensical": "",
+      "reason": "Empty summary variables are supplied by native on fallback; upstream leaves the template variables undefined."
+    },
+    {
+      "path": "/pages/index.html/summaries/page/text",
+      "mkdocs": "__UNDEFINED__",
+      "zensical": "",
+      "reason": "Empty summary variables are supplied by native on fallback; upstream leaves the template variables undefined."
+    },
+    {
+      "path": "/pages/index.html/summaries/site/text",
+      "mkdocs": "__UNDEFINED__",
+      "zensical": "",
+      "reason": "Empty summary variables are supplied by native on fallback; upstream leaves the template variables undefined."
+    }
+  ]
+}

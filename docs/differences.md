@@ -35,6 +35,10 @@ pairs live in `case.json`; changed or resolved pairs fail until reviewed.
 | Empty blog / pagers | Exact empty archive and empty pager differences are recorded. Routes and contents remain compared. |
 | Continuation ancestors | Native retains a view label upstream omits on some author/archive/category continuation pages. |
 | Blog raw HTML assets | Native resolves assets from the post source directory; upstream uses the generated route or view. Exact URL and excerpt fields are recorded. |
+| Git author site sorting | Site contribution order is descending in native and ascending upstream when contribution and line-count displays are disabled. Exact ordered records, rendered links, items, and text are checked. |
+| Git co-author mailmaps | Mailmap identities are applied to co-author trailers by native. Original trailer names and emails are retained upstream. Exact metadata and rendered identity fields are checked. |
+| Ignored Git site authors | Ignored identities are omitted from native site output. Zero-line identities are retained upstream. Only the exact additional identity, list item, link, and resulting summary text are accepted. |
+| Git authors fallback | Empty summary variables are supplied by native on fallback. Those variables are left undefined upstream. Exact template-default text pairs are checked; inline placeholders and absent `git_info` must match. |
 | Authors YAML | Upstream publishes `blog/people.yml`; native treats it as internal configuration. Other output files remain compared. |
 | Meta bookkeeping | Public metadata matches; native omits Material's private `__extends`. |
 | Generated meta descriptions | Generated metadata is HTML-escaped upstream and retained as plain text by Zensical. Exact metadata pairs and matching rendered descriptions are checked. |
@@ -97,6 +101,8 @@ failures remain failures in the saved experiment runs. See [expansion](expansion
 for evidence and a bounded concurrency probe. No timeout is treated as xfail.
 
 ## Semantic normalization
+
+- Authorship summary whitespace and list-item boundaries are normalized. Author and link order, duplicate items, link targets, complete committed timestamps, line counts, contributions, and all `git_info` fields are retained. Only the changing timestamp of a `not.committed.yet` identity is replaced with `<worktree>` after its format is validated. Names, emails, counts, and contributions remain compared.
 
 - Meta-description CSV data rows are sorted because builder traversal order differs. Empty records from upstream Windows newline translation are ignored. Embedded CRLF field endings are normalized to LF. Headers, duplicate rows, URLs, empty fields, and other decoded field content are retained.
 

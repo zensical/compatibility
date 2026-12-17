@@ -25,7 +25,7 @@ IN THE SOFTWARE.
 
 # Plugin coverage
 
-All 27 plugins from the [published compatibility list](https://zensical.org/docs/compatibility/mkdocs/plugins/index.md) are covered. The list was checked on 2026-10-07. Coverage is also provided for development support of `mkdocs-nav-weight`, `markdownextradata`, `include-markdown`, `meta-descriptions`, `optimize`, and `privacy`.
+All 27 plugins from the [published compatibility list](https://zensical.org/docs/compatibility/mkdocs/plugins/index.md) are covered. The list was checked on 2026-10-07. Coverage is also provided for development support of `mkdocs-nav-weight`, `markdownextradata`, `include-markdown`, `meta-descriptions`, `optimize`, `privacy`, and `git-authors`.
 
 Each project is built through both public CLIs in separate environments. Observable contracts are checked before the complete semantic manifests are compared. Cold and unchanged warm builds are checked in the new cases. Focused input changes are applied without a clean build where mutation steps are declared.
 
@@ -40,6 +40,7 @@ API generators are tested with their required `mkdocstrings` renderer under `cas
 | `callouts` | 3 | 1 | Alert types, explicit titles, lists, folded blocks, literal fenced examples, and included callouts. |
 | `exclude` | 4 | 8 | Globs, regular expressions, recursive paths, publication, core inclusion patterns, navigation plugins, generated API exclusions, and included unpublished sources. |
 | `gh-admonitions` | 2 | 0 | GitHub alert types, custom titles, formatted bodies, and literal fenced examples. |
+| `git-authors` | 21 | 1 | Surviving-line authorship, page/site summaries, template data, contribution settings, co-authors, mailmaps, ignored revisions, exclusions, fallback, disabled output, code placeholders, and mutations. |
 | `glightbox` | 4 | 0 | Automatic and manual wrapping, skipped classes, captions, dimensions, and page opt-out. |
 | `include-markdown` | 15 | 6 | Directives, paths, nested sources, custom syntax, indentation, encoding, disabled output, fenced code, Snippets settings, URL modes, options, plugin order, and edits. |
 | `literate-nav` | 4 | 4 | Nested summaries, control files, indexes, labels, core inclusion patterns, directory inference, and exclude-plugin interactions. |
@@ -128,6 +129,12 @@ The cases can be selected against a development candidate:
 ```sh
 .venv/bin/python -m pytest tests/test_plugins.py --combinations -k meta-descriptions --zensical-python=../zensical-zensical/.venv/bin/python
 ```
+
+## Git authors settings
+
+The baseline is pinned to `mkdocs-git-authors-plugin==0.10.0`. Independent repositories are created for both builder copies with fixed author identities and timestamps. Page and site summaries, rendered links, complete `git_info` records, and inline placeholders are compared.
+
+Cold and unchanged warm builds, uncommitted edits, commits without source edits, and page deletion are checked. Exact upstream differences and observation boundaries are described in [Git authors coverage](git-authors.md). A development candidate containing git-authors support is required.
 
 ## Observation boundaries
 

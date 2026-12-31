@@ -12,6 +12,10 @@
     {
       "path": "/pages/index.html/canonical",
       "value": "/"
+    },
+    {
+      "path": "/pages/index.html/document_title",
+      "value": "Empty blog parity"
     }
   ],
   "warm": true,
@@ -27,12 +31,6 @@
       ],
       "zensical": [],
       "reason": "Upstream creates an empty Archive child pointing to the root; native omits the empty archive navigation item."
-    },
-    {
-      "path": "/pages/index.html/document_title",
-      "mkdocs": "Empty blog parity",
-      "zensical": "Home - Empty blog parity",
-      "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
     }
   ]
 }

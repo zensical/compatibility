@@ -12,6 +12,10 @@
     {
       "path": "/pages/index.html/canonical",
       "value": "/"
+    },
+    {
+      "path": "/pages/index.html/document_title",
+      "value": "Blog view parity"
     }
   ],
   "warm": true,
@@ -57,12 +61,6 @@
         "Beta"
       ],
       "reason": "Native continuation pages retain the view label as an active ancestor; upstream shows only its parent section."
-    },
-    {
-      "path": "/pages/index.html/document_title",
-      "mkdocs": "Blog view parity",
-      "zensical": "Home - Blog view parity",
-      "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
     }
   ]
 }

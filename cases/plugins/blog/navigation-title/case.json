@@ -12,6 +12,10 @@
     {
       "path": "/pages/index.html/canonical",
       "value": "/"
+    },
+    {
+      "path": "/pages/index.html/document_title",
+      "value": "Blog navigation title parity"
     }
   ],
   "warm": true,
@@ -39,12 +43,6 @@
       "mkdocs": "Heading-derived journal label - Blog navigation title parity",
       "zensical": "Configured journal label - Blog navigation title parity",
       "reason": "Native preserves the configured blog navigation title; upstream replaces it with the Markdown heading."
-    },
-    {
-      "path": "/pages/index.html/document_title",
-      "mkdocs": "Blog navigation title parity",
-      "zensical": "Home - Blog navigation title parity",
-      "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
     }
   ]
 }

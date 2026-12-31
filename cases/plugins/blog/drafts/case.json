@@ -12,15 +12,11 @@
     {
       "path": "/pages/index.html/canonical",
       "value": "/"
-    }
-  ],
-  "warm": true,
-  "differences": [
+    },
     {
       "path": "/pages/index.html/document_title",
-      "mkdocs": "Blog draft parity",
-      "zensical": "Home - Blog draft parity",
-      "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
+      "value": "Blog draft parity"
     }
-  ]
+  ],
+  "warm": true
 }

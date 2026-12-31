@@ -12,6 +12,10 @@
     {
       "path": "/pages/index.html/canonical",
       "value": "/"
+    },
+    {
+      "path": "/pages/index.html/document_title",
+      "value": "Blog mutation parity"
     }
   ],
   "warm": true,
@@ -65,12 +69,6 @@
           },
           "zensical": null,
           "reason": "Upstream renders a pager with no links for this single-page view; native omits the empty control."
-        },
-        {
-          "path": "/pages/index.html/document_title",
-          "mkdocs": "Blog mutation parity",
-          "zensical": "Home - Blog mutation parity",
-          "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
         }
       ],
       "assertions": [
@@ -81,6 +79,10 @@
         {
           "path": "/pages/index.html/canonical",
           "value": "/"
+        },
+        {
+          "path": "/pages/index.html/document_title",
+          "value": "Blog mutation parity"
         }
       ]
     },
@@ -133,12 +135,6 @@
             "Beta"
           ],
           "reason": "Native continuation pages retain the view label as an active ancestor; upstream shows only its parent section."
-        },
-        {
-          "path": "/pages/index.html/document_title",
-          "mkdocs": "Blog mutation parity",
-          "zensical": "Home - Blog mutation parity",
-          "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
         }
       ],
       "assertions": [
@@ -149,6 +145,10 @@
         {
           "path": "/pages/index.html/canonical",
           "value": "/"
+        },
+        {
+          "path": "/pages/index.html/document_title",
+          "value": "Blog mutation parity"
         }
       ]
     },
@@ -187,12 +187,6 @@
           },
           "zensical": null,
           "reason": "Upstream renders a pager with no links for this single-page view; native omits the empty control."
-        },
-        {
-          "path": "/pages/index.html/document_title",
-          "mkdocs": "Blog mutation parity",
-          "zensical": "Home - Blog mutation parity",
-          "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
         }
       ],
       "assertions": [
@@ -203,6 +197,10 @@
         {
           "path": "/pages/index.html/canonical",
           "value": "/"
+        },
+        {
+          "path": "/pages/index.html/document_title",
+          "value": "Blog mutation parity"
         }
       ]
     }
@@ -229,12 +227,6 @@
         "Alpha"
       ],
       "reason": "Native continuation pages retain the view label as an active ancestor; upstream shows only its parent section."
-    },
-    {
-      "path": "/pages/index.html/document_title",
-      "mkdocs": "Blog mutation parity",
-      "zensical": "Home - Blog mutation parity",
-      "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
     }
   ]
 }

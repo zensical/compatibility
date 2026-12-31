@@ -30,7 +30,6 @@ pairs live in `case.json`; changed or resolved pairs fail until reviewed.
 
 | Surface | Current contract |
 | --- | --- |
-| Blog home titles | Native retains the configured navigation label; upstream usually shows only the site title. Exact titles remain checked. |
 | Blog navigation labels | `navigation-title` and `root-flat` preserve specific heading/configuration differences. |
 | Empty blog / pagers | Exact empty archive and empty pager differences are recorded. Routes and contents remain compared. |
 | Continuation ancestors | Native retains a view label upstream omits on some author/archive/category continuation pages. |

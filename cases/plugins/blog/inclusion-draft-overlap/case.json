@@ -51,14 +51,10 @@
     {
       "path": "/blog/pages/blog~1index.html/posts/0/url",
       "value": "/docs/blog/public/"
-    }
-  ],
-  "differences": [
+    },
     {
       "path": "/blog/pages/index.html/document_title",
-      "mkdocs": "File inclusion compatibility",
-      "zensical": "Home - File inclusion compatibility",
-      "reason": "Zensical retains the home navigation title in the browser title; MkDocs uses only the site name."
+      "value": "File inclusion compatibility"
     }
   ],
   "steps": [
@@ -115,6 +111,10 @@
         {
           "path": "/blog/pages/blog~1index.html/posts/0/url",
           "value": "/docs/blog/metadata-draft/"
+        },
+        {
+          "path": "/blog/pages/index.html/document_title",
+          "value": "File inclusion compatibility"
         }
       ]
     }

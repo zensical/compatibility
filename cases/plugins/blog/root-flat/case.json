@@ -12,6 +12,10 @@
     {
       "path": "/pages/index.html/canonical",
       "value": "/docs/index.html"
+    },
+    {
+      "path": "/pages/index.html/document_title",
+      "value": "Root flat blog parity"
     }
   ],
   "warm": true,
@@ -50,12 +54,6 @@
       "mkdocs": "Root journal",
       "zensical": "Journal",
       "reason": "For this root blog, upstream uses the configured Root journal label while native uses the Journal heading."
-    },
-    {
-      "path": "/pages/index.html/document_title",
-      "mkdocs": "Root flat blog parity",
-      "zensical": "Journal - Root flat blog parity",
-      "reason": "Native HTML retains the configured home navigation label in the browser title; upstream uses only the site title."
     },
     {
       "path": "/pages/page~12~1index.html/active_ancestors",
